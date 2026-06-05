@@ -16,7 +16,7 @@
 
     pendo.initialize({
         visitor: {
-            id: ''
+            id: localStorage.getItem('pendo_visitor_id') || (function() { var id = 'anon-' + Math.random().toString(36).substr(2, 9); localStorage.setItem('pendo_visitor_id', id); return id; })()
         }
     });
     </script>
@@ -255,5 +255,14 @@
             </div>
         </div>
     </div>
+    <script>
+    document.querySelectorAll('.nav-links .nav-link, .nav-links .nav-link-active').forEach(function(tab) {
+        tab.style.cursor = 'pointer';
+        tab.addEventListener('click', function() {
+            document.querySelector('.nav-link-active').className = 'nav-link';
+            this.className = 'nav-link-active';
+        });
+    });
+    </script>
 </body>
 </html>
